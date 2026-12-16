@@ -1,0 +1,18 @@
+Objective-S
+Copyright 2026 Kai Enderes (kaindrs)
+
+The name "Objective-S" and the project inception date 2016-09-09 originate
+from the original Objective-S repository by bleen-dev:
+
+    https://github.com/bleen-dev/Objective-S
+    created 2016-09-09T21:30:12Z
+    "A bit of the wonderful language Objective-C based on the powerful Swift"
+
+This repository is an independent, clean-room continuation. No source code
+from the original repository is included or distributed here. Only the
+project name and the historical inception date were retained, the latter
+exposed as OSVersion.inceptionDate ("2016-09-09T21:30:12Z").
+
+Apple, Objective-C, Swift, SwiftUI, SwiftData, Combine, StoreKit, and Xcode
+are trademarks of Apple Inc. Objective-S is not affiliated with or endorsed
+by Apple Inc.

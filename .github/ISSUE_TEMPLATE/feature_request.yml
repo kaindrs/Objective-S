@@ -1,0 +1,24 @@
+name: Feature request
+description: Bridge another Swift-only Apple SDK or improve an existing OS class.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: sdk
+    attributes:
+      label: Which Swift-only API should be usable from Objective-C?
+      description: Name the framework, type, or method. Include a Swift usage example if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: objc
+    attributes:
+      label: What should the Objective-C call site look like?
+      description: Write the message sends you want to be able to write.
+      render: objc
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Constraints
+      options:
+        - label: I checked that stock Xcode (no compiler fork) can express this through an `@objc` Swift shim.
+          required: true

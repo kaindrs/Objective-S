@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS — build, test, ObjC consumer, demo
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          swift --version
+          xcodebuild -version
+
+      - name: Naming gate
+        run: ./scripts/check-naming.sh
+
+      - name: Build
+        run: swift build
+
+      - name: Test (Swift + Objective-C consumer tests)
+        run: swift test
+
+      - name: Run the Objective-C demo
+        run: swift run ObjCDemo
+
+      - name: Build for iOS
+        run: |
+          xcodebuild build \
+            -scheme ObjectiveS \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/objectives-ios" \
+            CODE_SIGNING_ALLOWED=NO
