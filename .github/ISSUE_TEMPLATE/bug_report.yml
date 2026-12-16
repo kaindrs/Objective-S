@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in Objective-S is broken or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the Objective-C call site and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Smallest Objective-C (or Swift) snippet that shows the bug.
+      render: objc
+    validations:
+      required: true
+  - type: input
+    id: xcode
+    attributes:
+      label: Xcode / Swift version
+      placeholder: Xcode 16.x, Swift 6.x
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / platform version
+      placeholder: iOS 18.0 / macOS 15.0
+    validations:
+      required: true
