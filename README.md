@@ -57,7 +57,7 @@ Add Objective-S to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/kaindrs/Objective-S.git", from: "0.1.0"),
+    .package(url: "https://github.com/kaindrs/Objective-S.git", from: "0.2.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -97,6 +97,30 @@ OSView *card = [[[[OSText text:@"Card"] padding:12]
                     background:[OSColor accent]]
                     foregroundColor:[OSColor label]]
                     frameWithWidth:240 height:80];
+```
+
+### Form controls
+
+`OSState` backs editable controls, so values stay in sync between the UI and Objective-C:
+
+```objc
+OSState *name = [OSState stateWithValue:@"Objective-S"];
+OSState *enabled = [OSState stateWithValue:@YES];
+OSState *format = [OSState stateWithValue:@0];
+
+OSTextField *field = [OSTextField textFieldWithLabel:@"Name" state:name placeholder:@"Name"];
+OSToggle *toggle = [OSToggle toggleWithLabel:@"Enabled" state:enabled];
+OSPicker *picker = [OSPicker pickerWithLabel:@"Format" options:@[@"A", @"B"] selection:format];
+
+OSState *secure = [OSState stateWithValue:@""];
+OSTextField *secret = [OSTextField secureTextFieldWithLabel:@"API key" state:secure placeholder:@"Paste key"];
+
+OSView *form = [OSStack vertical:@[field, toggle, picker, secret] spacing:10];
+
+// observe changes from Objective-C
+[format onChange:^(id value) {
+    NSLog(@"format changed to %@", value);
+}];
 ```
 
 ### Swift concurrency → completion blocks
@@ -177,13 +201,13 @@ OSResult *json = [OSJSON stringWithObject:@{@"name": @"Objective-S", @"ok": @YES
 OSResult *object = [OSJSON objectWithJSONString:@"{\"count\":2}"];
 ```
 
-## What ships in 0.1.0
+## What ships in 0.2.0
 
 | Domain | Objective-C classes | Wraps |
 | --- | --- | --- |
 | Runtime | `OSVersion`, `OSResult`, `OSOption` | Foundation / Swift `Result` ergonomics |
 | Concurrency | `OSTask`, `OSTaskHandle` | Swift `Task`, `Task.sleep`, `MainActor` |
-| UI (ObjCUI) | `OSView`, `OSText`, `OSStack`, `OSButton`, `OSColor`, `OSHost` | SwiftUI + `UIHostingController` / `NSHostingController` |
+| UI (ObjCUI) | `OSView`, `OSText`, `OSStack`, `OSButton`, `OSColor`, `OSHost`, `OSState`, `OSTextField`, `OSToggle`, `OSPicker` | SwiftUI + `UIHostingController` / `NSHostingController` |
 | Observe | `OSPublisher`, `OSObservable`, `OSSubscription` | Combine `PassthroughSubject` / `CurrentValueSubject` |
 | Data | `OSStore`, `OSJSON` | SwiftData `ModelContainer` / Foundation JSON |
 | Kit | `OSProduct`, `OSChart`, `OSChartDatum`, `OSChartSeries` | StoreKit 2 / Swift Charts (bar + stacked area) |

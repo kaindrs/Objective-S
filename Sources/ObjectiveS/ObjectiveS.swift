@@ -8,7 +8,7 @@ import Foundation
 @objc(OSVersion)
 public final class OSVersion: NSObject {
     /// Semantic version of the Objective-S bridge.
-    @objc public static let string = "0.1.0"
+    @objc public static let string = "0.2.0"
 
     private override init() {
         super.init()

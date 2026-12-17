@@ -3,7 +3,7 @@ import XCTest
 
 final class RuntimeTests: XCTestCase {
     func testVersionMetadata() {
-        XCTAssertEqual(OSVersion.string, "0.1.0")
+        XCTAssertEqual(OSVersion.string, "0.2.0")
     }
 
     func testResultSuccess() {

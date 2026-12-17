@@ -1,5 +1,10 @@
 # Roadmap
 
+## 0.2.0 - shipped (2026-12-17)
+
+- `OSState`, `OSTextField`, `OSToggle`, `OSPicker`: editable SwiftUI form
+  controls backed by Objective-C-visible state.
+
 ## 0.1.0 - shipped (2026-12-16)
 
 - Runtime: `OSResult`, `OSOption`, `OSVersion`.
@@ -14,15 +19,14 @@
 - Platform: macOS 10.15+ / iOS 15+ with availability-gated newer bridges.
 - Tests: 39 (29 Swift + 10 pure Objective-C), `ObjCDemo`, iOS build check.
 
-## 0.2.0 - ObjCUI depth
+## 0.3.0 - ObjCUI depth
 
 - `OSList`, `OSForEach`, `OSImage`, `OSSpacer`, `OSDivider`, `OSScrollView`.
-- State and bindings: `OSState`, `OSBinding` with block-backed get/set.
 - `OSNavigationStack`, `OSSheet`, presentation modifiers.
 - `OSFont` / `OSFontWeight` / `OSAlignment` value wrappers.
 - Expanded iOS example app target proving `UIHostingController` hosting.
 
-## 0.3.0 - Concurrency and observation depth
+## 0.4.0 - Concurrency and observation depth
 
 - `OSAsyncSequence` bridge, task groups, `OSTimer`.
 - `OSActor` shim utilities and main-actor helpers.
@@ -30,7 +34,7 @@
   callback bridges.
 - Structured cancellation propagation tests.
 
-## 0.4.0 - Data and Kit depth
+## 0.5.0 - Data and Kit depth
 
 - Persistent `OSStore` configurations (URL-backed SwiftData container),
   schema/versioning helpers.
@@ -39,7 +43,7 @@
 - Swift Charts: line/point charts, axes options, series styling.
 - App Intents / WidgetKit adapter guide and template extension targets.
 
-## 0.5.0 - Distribution
+## 0.6.0 - Distribution
 
 - Prebuilt `ObjectiveS.xcframework` release artifacts.
 - DocC documentation bundle.

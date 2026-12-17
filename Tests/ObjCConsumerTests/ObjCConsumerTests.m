@@ -7,7 +7,7 @@
 @implementation ObjCConsumerTests
 
 - (void)testVersion {
-    XCTAssertEqualObjects(OSVersion.string, @"0.1.0");
+    XCTAssertEqualObjects(OSVersion.string, @"0.2.0");
 }
 
 - (void)testResult {
@@ -97,6 +97,39 @@
     OSHost *host = [[OSHost alloc] initWithRootView:stack];
     XCTAssertNotNil(host);
     XCTAssertNotNil(host.view);
+}
+
+- (void)testFormControls {
+    OSState *state = [OSState stateWithValue:@"hello"];
+    XCTAssertEqualObjects(state.stringValue, @"hello");
+
+    __block id changed = nil;
+    OSSubscription *subscription = [state onChange:^(id value) {
+        changed = value;
+    }];
+    state.stringValue = @"bye";
+    XCTAssertEqualObjects(state.stringValue, @"bye");
+    XCTAssertEqualObjects(changed, @"bye");
+    [subscription cancel];
+
+    OSState *flag = [OSState stateWithValue:@NO];
+    XCTAssertFalse(flag.boolValue);
+    flag.boolValue = YES;
+    XCTAssertTrue(flag.boolValue);
+
+    OSState *index = [OSState stateWithValue:@1];
+    XCTAssertEqual(index.intValue, 1);
+    index.intValue = 2;
+    XCTAssertEqual(index.intValue, 2);
+
+    OSTextField *field = [OSTextField textFieldWithLabel:@"Name" state:state placeholder:@"Type"];
+    XCTAssertNotNil(field);
+    OSTextField *secureField = [OSTextField secureTextFieldWithState:state placeholder:@"Key"];
+    XCTAssertNotNil(secureField);
+    OSToggle *toggle = [OSToggle toggleWithLabel:@"Enabled" state:flag];
+    XCTAssertNotNil(toggle);
+    OSPicker *picker = [OSPicker pickerWithLabel:@"Format" options:@[@"A", @"B"] selection:index];
+    XCTAssertNotNil(picker);
 }
 
 - (void)testJSON {

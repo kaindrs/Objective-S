@@ -1,4 +1,4 @@
-# Objective-S 0.1.0 — Objective-C API reference
+# Objective-S 0.2.0 — Objective-C API reference
 
 Import once per Objective-C translation unit:
 
@@ -19,7 +19,7 @@ The module supports macOS 10.15 / iOS 15 and newer. Availability-gated APIs:
 
 | Selector | Description |
 | --- | --- |
-| `+ (NSString *)string` | Semantic version (`"0.1.0"`). |
+| `+ (NSString *)string` | Semantic version (`"0.2.0"`). |
 
 ### `OSResult`
 
@@ -112,6 +112,37 @@ The module supports macOS 10.15 / iOS 15 and newer. Availability-gated APIs:
 | `+ (OSColor *)secondaryLabel` | Secondary label color. |
 | `+ (OSColor *)accent` | Accent color. |
 | `+ (OSColor *)red` / `green` / `blue` | Named colors. |
+
+### `OSState`
+
+| Selector | Description |
+| --- | --- |
+| `+ (OSState *)stateWithValue:(id)value` | Creates state with an initial value. |
+| `@property (copy) NSString *stringValue` | String value. |
+| `@property BOOL boolValue` | Boolean value. |
+| `@property NSInteger intValue` | Integer value. |
+| `- (OSSubscription *)onChange:(void (^)(id))handler` | Calls `handler` on every change; cancel the subscription to stop. |
+
+### `OSTextField` : `OSView`
+
+| Selector | Description |
+| --- | --- |
+| `+ (OSTextField *)textFieldWithState:(OSState *)state placeholder:(NSString *)placeholder` | Text field without a label. |
+| `+ (OSTextField *)textFieldWithLabel:(NSString *)label state:(OSState *)state placeholder:(NSString *)placeholder` | Text field with a label. |
+| `+ (OSTextField *)secureTextFieldWithState:(OSState *)state placeholder:(NSString *)placeholder` | Secure field without a label. |
+| `+ (OSTextField *)secureTextFieldWithLabel:(NSString *)label state:(OSState *)state placeholder:(NSString *)placeholder` | Secure field with a label. |
+
+### `OSToggle` : `OSView`
+
+| Selector | Description |
+| --- | --- |
+| `+ (OSToggle *)toggleWithLabel:(NSString *)label state:(OSState *)state` | Labelled toggle backed by a boolean `OSState`. |
+
+### `OSPicker` : `OSView`
+
+| Selector | Description |
+| --- | --- |
+| `+ (OSPicker *)pickerWithLabel:(NSString *)label options:(NSArray<NSString *> *)options selection:(OSState *)state` | Labelled picker; selection is the selected index (`intValue`). |
 
 ### `OSHost`
 

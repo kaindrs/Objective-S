@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- `OSState`: observable value backing editable controls, with string/bool/int
+  accessors and an `onChange:` subscription.
+- `OSTextField`: text and secure fields (with optional labels) backed by
+  `OSState`.
+- `OSToggle`: labelled toggle backed by `OSState`.
+- `OSPicker`: labelled index-based picker backed by `OSState`.
+- Swift and Objective-C tests for the new form controls.
+
 ## [0.1.0] - 2026-12-16
 
 Initial release.
